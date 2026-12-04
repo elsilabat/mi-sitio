@@ -117,6 +117,10 @@ nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between
 .campo textarea{resize:vertical}
 .campo input:focus,.campo select:focus,.campo textarea:focus{outline:2px solid var(--claro);outline-offset:1px}
 .trampa{display:none}
+.estado{margin:0;font-size:16px;line-height:1.5;color:var(--claro)}
+.gracias{display:flex;flex-direction:column;gap:12px;flex:1 1 420px}
+.gracias h3{margin:0;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:32px;color:var(--crema)}
+.gracias p{margin:0;font-size:17px;line-height:1.6;color:#DCE6E3}
 .enviar{align-self:flex-start;min-height:50px;padding:0 30px;border:none;border-radius:999px;background:var(--crema);color:var(--petroleo);font:inherit;font-weight:600;font-size:16px;cursor:pointer}
 .enviar:hover{background:#fff}
 .contacto a{color:var(--crema)}
@@ -299,7 +303,7 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
 <p>Si estás armando un panel, escribiendo sobre estos temas o trabajando en algún proyecto para cerrar alguna de estas brechas, escribime.</p>
 </div>
 <!-- Formulario de contacto vía Web3Forms: los mensajes llegan a elsisanchezlabat@gmail.com -->
-<form class="form" action="https://api.web3forms.com/submit" method="POST">
+<form class="form" id="form-contacto" action="https://api.web3forms.com/submit" method="POST">
 <input type="hidden" name="access_key" value="1e9d226e-3e0a-479c-b7a4-432c48cb4544">
 <input type="hidden" name="subject" value="Nuevo mensaje desde elsalabat.com">
 <input type="hidden" name="from_name" value="Web Elsa Labat">
@@ -320,6 +324,7 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
 </div>
 <div class="campo"><label for="c-msg">Mensaje</label><textarea id="c-msg" name="mensaje" rows="5" required></textarea></div>
 <button type="submit" class="enviar">Enviar mensaje</button>
+<p class="estado" id="form-estado" role="status" aria-live="polite"></p>
 </form>
 </div>
 </section>
@@ -346,6 +351,34 @@ document.querySelectorAll('.pill').forEach(function (btn) {
     document.querySelectorAll('.dato').forEach(function (d) { d.hidden = !(f === 'todas' || d.dataset.tema === f); });
   });
 });
+// Envío del formulario sin salir de la página
+(function () {
+  var form = document.getElementById('form-contacto');
+  if (!form || !window.fetch) return;
+  var estado = document.getElementById('form-estado');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var boton = form.querySelector('.enviar');
+    var datos = new FormData(form);
+    var motivo = datos.get('motivo');
+    if (motivo) datos.set('subject', 'Web · ' + motivo + ' · ' + (datos.get('nombre') || ''));
+    boton.disabled = true; boton.textContent = 'Enviando…'; estado.textContent = '';
+    fetch(form.action, { method: 'POST', body: datos, headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res && res.success) {
+          var g = document.createElement('div');
+          g.className = 'gracias'; g.setAttribute('role', 'status');
+          g.innerHTML = '<h3>¡Gracias por escribirme!</h3><p>Recibí tu mensaje y te respondo a la brevedad.</p>';
+          form.replaceWith(g);
+        } else { throw new Error(); }
+      })
+      .catch(function () {
+        boton.disabled = false; boton.textContent = 'Enviar mensaje';
+        estado.textContent = 'No se pudo enviar. Probá de nuevo o escribime a elsisanchezlabat@gmail.com.';
+      });
+  });
+})();
 </script>
 </body>
 </html>
