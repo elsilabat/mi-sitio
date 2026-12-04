@@ -18,7 +18,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--crema);color:var(--tinta);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--petroleo)}a:hover{color:var(--terracota)}
 img{max-width:100%;display:block}
-::selection{background:var(--terracota);color:var(--papel)}
+::selection{background:rgba(164,72,42,.22);color:inherit}
 .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
 .serif{font-family:Newsreader,Georgia,serif}
 .eyebrow{margin:0;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--terracota)}
@@ -70,7 +70,8 @@ header nav.wrap{padding-top:18px;padding-bottom:18px}
 .dato{background:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:32px;display:flex;flex-direction:column;gap:18px}
 .dato[hidden]{display:none}
 .tag{margin:0;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--petroleo)}
-.dato .cifra{margin:0;font-family:Newsreader,Georgia,serif;font-size:26px;line-height:1.25}
+.dato .cifra{margin:0;font-family:Newsreader,Georgia,serif;font-size:22px;line-height:1.3}
+.num-grande{display:block;margin-bottom:6px;font-size:clamp(48px,5vw,64px);line-height:1;color:var(--terracota)}
 .dato .lectura{margin:0;font-size:15px;line-height:1.55;color:var(--texto)}
 .dato .fuente{margin:auto 0 0;padding-top:14px;border-top:1px solid var(--linea);font-size:13px;color:var(--gris)}
 
@@ -113,7 +114,8 @@ h2 em{font-style:italic}
 .sobre{display:flex;flex-wrap:wrap;gap:48px 80px}
 .sobre .head{flex:1 1 300px}
 .sobre .bio{flex:2 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px;font-size:18px;line-height:1.7;color:#2E3836}
-.sobre .bio p{margin:0}
+.sobre .bio p{margin:0;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.sobre .bio .bio-tesis{text-align:left}
 .sobre .bio .bio-tesis{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:clamp(24px,2.4vw,30px);line-height:1.3;color:var(--petroleo)}
 
 /* contacto */
@@ -211,29 +213,27 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
 <button type="button" class="pill" data-filtro="todas" aria-pressed="true">Todas</button>
 <button type="button" class="pill" data-filtro="salud" aria-pressed="false">Salud</button>
 <button type="button" class="pill" data-filtro="liderazgo" aria-pressed="false">Liderazgo</button>
-<button type="button" class="pill" data-filtro="investigacion" aria-pressed="false">Investigación</button>
-<button type="button" class="pill" data-filtro="cuidados" aria-pressed="false">Cuidados</button>
-<button type="button" class="pill" data-filtro="salarios" aria-pressed="false">Salarios</button>
+<button type="button" class="pill" data-filtro="trabajo" aria-pressed="false">Trabajo e ingresos</button>
 </div>
 </div>
 <div class="grid3">
 <article class="dato" data-tema="liderazgo">
 <p class="tag">Liderazgo</p>
-<p class="cifra">[DATO DE LA BRECHA, EN UNA FRASE]</p>
-<p class="lectura"><strong>Lectura federal:</strong> [qué significa este dato en la Patagonia o en el interior]</p>
-<p class="fuente">Fuente: [ORGANISMO · AÑO]</p>
+<p class="cifra"><span class="num-grande">83%</span>de las legisladoras y concejalas de Argentina vivió violencia política durante su mandato actual.</p>
+<p class="lectura">Entre las concejalas, que ocupan la puerta de entrada a la política en cada ciudad del país, la cifra es 82,4%. Si queremos más mujeres decidiendo, el problema empieza en lo local.</p>
+<p class="fuente">Fuente: ONU Mujeres Argentina (2026). Estudio de prevalencia de violencia contra las mujeres en política en Argentina.</p>
 </article>
-<article class="dato" data-tema="investigacion">
-<p class="tag">Investigación</p>
-<p class="cifra">[DATO DE LA BRECHA, EN UNA FRASE]</p>
-<p class="lectura"><strong>Lectura federal:</strong> [qué significa este dato en la Patagonia o en el interior]</p>
-<p class="fuente">Fuente: [ORGANISMO · AÑO]</p>
+<article class="dato" data-tema="salud">
+<p class="tag">Salud</p>
+<p class="cifra"><span class="num-grande">4,5 años</span>más tarde que los varones reciben las mujeres el diagnóstico de diabetes y otras enfermedades metabólicas. En cáncer, 2,5 años.</p>
+<p class="lectura">El patrón se repite en 770 enfermedades, en un país con acceso universal. La pregunta para Argentina es cuánto más pesa cuando, además, hay que recorrer cientos de kilómetros para llegar a un estudio.</p>
+<p class="fuente">Fuente: Westergaard et al., Nature Communications (2019). Universidad de Copenhague, datos de 6,9 millones de personas en Dinamarca.</p>
 </article>
-<article class="dato" data-tema="cuidados">
-<p class="tag">Cuidados</p>
-<p class="cifra">[DATO DE LA BRECHA, EN UNA FRASE]</p>
-<p class="lectura"><strong>Lectura federal:</strong> [qué significa este dato en la Patagonia o en el interior]</p>
-<p class="fuente">Fuente: [ORGANISMO · AÑO]</p>
+<article class="dato" data-tema="trabajo">
+<p class="tag">Trabajo e ingresos</p>
+<p class="cifra"><span class="num-grande">Puesto 45</span>de 145 países: Argentina retrocedió ocho lugares en el Índice Global de Brecha de Género 2026.</p>
+<p class="lectura">Tiene paridad total en educación, pero no logra convertir esa formación en trabajo, ingresos y liderazgo. El talento está; lo que falla es el paso siguiente.</p>
+<p class="fuente">Fuente: Foro Económico Mundial, Global Gender Gap Report 2026.</p>
 </article>
 </div>
 </section>
