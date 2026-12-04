@@ -93,6 +93,7 @@ h2 em{font-style:italic}
 .post{text-decoration:none;color:var(--tinta);border-top:3px solid var(--terracota);padding-top:22px;display:flex;flex-direction:column;gap:10px}
 .post .meta{font-size:13px;color:var(--gris)}
 .post .titulo{font-family:Newsreader,Georgia,serif;font-size:25px;line-height:1.25}
+.post-todos .titulo{color:var(--terracota)}
 .post .bajada{font-size:15px;line-height:1.55;color:var(--texto)}
 .btn-terra{background:var(--terracota);color:var(--papel)}.btn-terra:hover{background:#8a3b22;color:var(--papel)}
 
@@ -101,6 +102,8 @@ h2 em{font-style:italic}
 .fila{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--linea)}
 .fila .f{flex:0 0 120px;font-size:14px;color:var(--gris)}
 .fila .e{flex:1 1 360px;min-width:0;font-family:Newsreader,Georgia,serif;font-size:22px;line-height:1.3}
+.fila .e a{color:var(--tinta);text-decoration:none;border-bottom:1px solid var(--linea)}
+.fila .e a:hover{color:var(--terracota);border-color:var(--terracota)}
 .fila .e small{display:block;margin-top:4px;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5;color:var(--texto)}
 .fila .r{flex:0 1 200px;font-size:14px;font-weight:500;color:var(--petroleo)}
 .fila .l{flex:0 1 160px;font-size:14px;color:var(--gris)}
@@ -142,6 +145,7 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
 .redes{display:flex;align-items:center;gap:12px}
 .redes span{font-weight:500;color:var(--tinta)}
 .red{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--petroleo);border-radius:999px;color:var(--petroleo)}
+.sub-link{margin-left:4px;font-weight:500;text-decoration:none;color:var(--petroleo)}
 .red:hover{background:var(--petroleo);color:var(--crema)}
 
 @media (max-width:640px){
@@ -281,12 +285,12 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
 <h2>En Substack</h2>
 <p class="lead">Gestión en salud, productividad, financiamiento y liderazgo, escrito desde adentro del sistema.</p>
 </div>
-<a href="[LINK-A-TU-SUBSTACK]" class="btn btn-terra">Suscribirme en Substack</a>
+<a href="https://elsisanchezlabat.substack.com/" target="_blank" rel="noopener" class="btn btn-terra">Suscribirme en Substack</a>
 </div>
 <div class="grid3">
-<a href="[LINK-AL-POST]" class="post"><span class="meta">[FECHA] · Gestión real</span><span class="titulo">[Título del último post]</span><span class="bajada">[Bajada del post]</span></a>
-<a href="[LINK-AL-POST]" class="post"><span class="meta">[FECHA] · Brechas</span><span class="titulo">[Título del post anterior]</span><span class="bajada">[Bajada del post]</span></a>
-<a href="[LINK-AL-POST]" class="post"><span class="meta">[FECHA] · Liderazgo</span><span class="titulo">[Título del post anterior]</span><span class="bajada">[Bajada del post]</span></a>
+<a href="https://elsisanchezlabat.substack.com/p/talento-talante-y-el-liderazgo-que" target="_blank" rel="noopener" class="post"><span class="meta">Sep 2026 · Liderazgo</span><span class="titulo">Talento, talante y el liderazgo que ya no vive en el organigrama</span><span class="bajada">Redarquías, rinocerontes grises y dos mitos sobre los equipos de trabajo que hay que dejar de repetir.</span></a>
+<a href="https://elsisanchezlabat.substack.com/p/la-desigualdad-del-tiempo-la-carga" target="_blank" rel="noopener" class="post"><span class="meta">Mar 2025 · Brechas</span><span class="titulo">La (Des)igualdad del Tiempo: La Carga Invisible de las Mujeres</span><span class="bajada">El precio del tiempo: la carga intangible que sostiene el mundo.</span></a>
+<a href="https://elsisanchezlabat.substack.com/" target="_blank" rel="noopener" class="post post-todos"><span class="meta">Substack</span><span class="titulo">Todos mis escritos →</span><span class="bajada">Gestión, liderazgo y salud de las mujeres, en un solo lugar.</span></a>
 </div>
 </section>
 
@@ -301,8 +305,10 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
 <div class="fila"><span class="f">Jun 2026</span><span class="e">Congreso Interamericano de Radiología (CIR · FAARDIT · SORDIC)<small>Panel Mujeres y Diversidad</small></span><span class="r">Panelista</span><span class="l">Córdoba</span></div>
 <div class="fila"><span class="f">May 2026</span><span class="e">Podcast Bitácora de Salud · ADECRA-CEDIM</span><span class="r">Invitada</span><span class="l">Buenos Aires</span></div>
 <div class="fila"><span class="f">Abr 2026</span><span class="e">Programa Santander SW50 Argentina 2026</span><span class="r">Ganadora</span><span class="l">Buenos Aires</span></div>
+<div class="fila"><span class="f">Abr 2026</span><span class="e"><a href="https://www.rionegro.com.ar/economia/inicio-vendiendo-libros-y-fundo-uno-de-los-centros-de-salud-de-mayor-complejidad-en-la-patagonia/" target="_blank" rel="noopener">Diario Río Negro ↗</a><small>«Inició vendiendo libros y fundó uno de los centros de salud de mayor complejidad en la Patagonia»</small></span><span class="r">Prensa</span><span class="l">Nota</span></div>
 <div class="fila"><span class="f">Mar 2026</span><span class="e">Legislatura de la Ciudad de Buenos Aires<small>Declaración de Interés Sanitario al Coloquio de Líderes en Salud</small></span><span class="r">Expositora</span><span class="l">Buenos Aires</span></div>
 <div class="fila"><span class="f">Mar 2026</span><span class="e">Mesa Redonda<small>Red de aprendizaje entre pares para mujeres empresarias pyme</small></span><span class="r">Seleccionada</span><span class="l">Buenos Aires</span></div>
+<div class="fila"><span class="f">Oct 2025</span><span class="e"><a href="https://diagnosticojournal.com/tiempo-liderazgo-y-proposito-la-revolucion-femenina-en-la-radiologia/" target="_blank" rel="noopener">Diagnóstico Journal ↗</a><small>«Tiempo, liderazgo y propósito: la revolución femenina en la radiología»</small></span><span class="r">Prensa</span><span class="l">Entrevista</span></div>
 <div class="fila"><span class="f">Sep 2025</span><span class="e">Congreso Argentino de Diagnóstico por Imágenes (CADI)<small>Panel de Inclusión y Diversidad: Liderazgo y gestión del tiempo con perspectiva de género</small></span><span class="r">Panelista</span><span class="l">Buenos Aires</span></div>
 <div class="fila"><span class="f">Sep 2025</span><span class="e">Congreso Argentino de Diagnóstico por Imágenes (CADI)<small>Panel de Inclusión y Diversidad: Salud transgénero en diagnóstico por imágenes</small></span><span class="r">Moderadora</span><span class="l">Buenos Aires</span></div>
 <div class="fila"><span class="f">Ago 2025</span><span class="e">Plenaria presencial de la Alianza Argentina por la Salud de la Mujer</span><span class="r">Panelista</span><span class="l">Buenos Aires</span></div>
@@ -353,6 +359,7 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
 <span>Seguime</span>
 <a class="red" href="https://www.linkedin.com/in/elsacamilasanchezlabat/" target="_blank" rel="noopener" aria-label="LinkedIn de Elsa Labat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="8" y1="10.5" x2="8" y2="16.5"/><circle cx="8" cy="7.5" r="0.6"/><path d="M12 16.5v-6M12 13a2.5 2.5 0 0 1 5 0v3.5"/></svg></a>
 <a class="red" href="https://www.instagram.com/elsislabat/" target="_blank" rel="noopener" aria-label="Instagram de Elsa Labat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6"/></svg></a>
+<a class="sub-link" href="https://elsisanchezlabat.substack.com/" target="_blank" rel="noopener">Substack ↗</a>
 </div>
 </div>
 </footer>
