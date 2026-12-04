@@ -107,12 +107,18 @@ nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between
 .contacto h2{color:var(--crema);font-size:clamp(40px,4.5vw,52px)}
 .contacto .intro{flex:1 1 340px;display:flex;flex-direction:column;gap:18px}
 .contacto .intro p{margin:0;font-size:18px;line-height:1.6;color:#DCE6E3}
-.motivos{flex:1 1 420px;display:flex;flex-direction:column;gap:12px}
-.motivos .label{margin:0 0 4px;font-size:14px;font-weight:500}
-.motivo{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:16px 22px;border:1px solid #6E8F8C;border-radius:8px;text-decoration:none;color:var(--crema)}
-.motivo:hover{background:#2A5C5E;color:var(--crema)}
-.motivo strong{font-weight:600;font-size:17px}
-.motivo span{font-size:14px;color:#DCE6E3}
+.form{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.fila2{display:flex;flex-wrap:wrap;gap:18px}
+.fila2 .campo{flex:1 1 200px}
+.campo{display:flex;flex-direction:column;gap:8px}
+.campo label{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#DCE6E3}
+.campo input,.campo select,.campo textarea{min-height:50px;padding:12px 14px;border:1px solid #6E8F8C;border-radius:6px;background:#2A5C5E;color:var(--crema);font:inherit;font-size:16px}
+.campo select option{color:var(--tinta);background:#fff}
+.campo textarea{resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:2px solid var(--claro);outline-offset:1px}
+.trampa{display:none}
+.enviar{align-self:flex-start;min-height:50px;padding:0 30px;border:none;border-radius:999px;background:var(--crema);color:var(--petroleo);font:inherit;font-weight:600;font-size:16px;cursor:pointer}
+.enviar:hover{background:#fff}
 .contacto a{color:var(--crema)}
 
 /* footer */
@@ -290,14 +296,31 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
 <div class="wrap">
 <div class="intro">
 <h2>Conectemos</h2>
-<p>Si estás armando un panel, escribiendo sobre estos temas o trabajando para cerrar alguna de estas brechas, escribime.</p>
+<p>Si estás armando un panel, escribiendo sobre estos temas o trabajando en algún proyecto para cerrar alguna de estas brechas, escribime.</p>
 </div>
-<div class="motivos">
-<p class="label">Te escribo por…</p>
-<a class="motivo" href="mailto:elsisanchezlabat@gmail.com?subject=Invitaci%C3%B3n%20a%20charla%20o%20panel"><strong>Charla o panel</strong><span>Escribime →</span></a>
-<a class="motivo" href="mailto:elsisanchezlabat@gmail.com?subject=Consulta%20de%20prensa"><strong>Prensa</strong><span>Escribime →</span></a>
-<a class="motivo" href="mailto:elsisanchezlabat@gmail.com?subject=Propuesta%20de%20alianza%20o%20proyecto"><strong>Alianza o proyecto</strong><span>Escribime →</span></a>
+<!-- Formulario de contacto vía Web3Forms: los mensajes llegan a elsisanchezlabat@gmail.com -->
+<form class="form" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="1e9d226e-3e0a-479c-b7a4-432c48cb4544">
+<input type="hidden" name="subject" value="Nuevo mensaje desde elsalabat.com">
+<input type="hidden" name="from_name" value="Web Elsa Labat">
+<input type="checkbox" name="botcheck" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="campo">
+<label for="c-motivo">Motivo de contacto</label>
+<select id="c-motivo" name="motivo" required>
+<option value="">Seleccionar…</option>
+<option>Charla o panel</option>
+<option>Prensa</option>
+<option>Alianza o proyecto</option>
+<option>Otro</option>
+</select>
 </div>
+<div class="fila2">
+<div class="campo"><label for="c-nombre">Nombre</label><input id="c-nombre" name="nombre" type="text" autocomplete="name" required></div>
+<div class="campo"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+</div>
+<div class="campo"><label for="c-msg">Mensaje</label><textarea id="c-msg" name="mensaje" rows="5" required></textarea></div>
+<button type="submit" class="enviar">Enviar mensaje</button>
+</form>
 </div>
 </section>
 
