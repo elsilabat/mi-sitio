@@ -28,7 +28,7 @@ h2{margin:0;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp
 .btn-solid{background:var(--petroleo);color:var(--crema)}.btn-solid:hover{background:#163a3b;color:var(--crema)}
 .btn-line{border:1.5px solid var(--petroleo);color:var(--petroleo)}.btn-line:hover{background:var(--petroleo);color:var(--crema)}
 section{scroll-margin-top:20px}
-.sec{padding:104px 0}
+.sec{padding-top:104px;padding-bottom:104px}
 .head{display:flex;flex-direction:column;gap:14px;max-width:660px}
 .headrow{display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;justify-content:space-between}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
@@ -36,6 +36,7 @@ section{scroll-margin-top:20px}
 /* nav */
 header{border-bottom:1px solid #D9CDB8}
 nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;padding-bottom:20px}
+header nav.wrap{padding-top:18px;padding-bottom:18px}
 .brand{font-family:Newsreader,Georgia,serif;font-size:22px;font-weight:500;text-decoration:none;color:var(--tinta)}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;font-size:15px}
 .links a{text-decoration:none;color:var(--tinta)}
@@ -43,20 +44,20 @@ nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between
 .links a.btn-solid,.links a.btn-solid:hover{color:var(--crema)}
 
 /* hero */
-.hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:88px;padding-bottom:96px}
+.hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:48px;padding-bottom:56px}
 .hero-text{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px}
 .hero h1{margin:0;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(44px,6vw,80px);line-height:1.02;letter-spacing:-.02em;color:var(--petroleo)}
 .hero h1 em{font-style:italic}
-.hero-lema{margin:0;font-family:Newsreader,Georgia,serif;font-size:clamp(22px,2.2vw,28px);line-height:1.35;color:var(--texto)}
-.hero-fig{flex:1 1 320px;max-width:460px;margin:0;display:flex;flex-direction:column;gap:12px}
+.hero-lema{margin:0;font-family:Newsreader,Georgia,serif;font-style:italic;font-size:clamp(22px,2.2vw,28px);line-height:1.35;color:var(--terracota)}
+.hero-fig{flex:1 1 280px;max-width:340px;margin:0;display:flex;flex-direction:column;gap:12px}
 .hero-photo{width:100%;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:#E5D9C4}
 .hero-photo img{width:100%;height:100%;object-fit:cover}
-.hero-fig figcaption{display:flex;justify-content:space-between;gap:12px;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
+.hero-fig figcaption{display:flex;justify-content:space-between;gap:12px;font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
 
 /* pregunta */
 .pregunta{background:var(--petroleo);color:var(--crema)}
-.pregunta .wrap{padding-top:96px;padding-bottom:96px;display:flex;flex-direction:column;gap:28px}
+.pregunta .wrap{padding-top:72px;padding-bottom:80px;display:flex;flex-direction:column;gap:28px}
 .pregunta .eyebrow{color:var(--claro)}
 .pregunta p.q{margin:0;font-family:Newsreader,Georgia,serif;font-size:clamp(28px,3.6vw,48px);line-height:1.18;max-width:980px}
 .pregunta em{color:var(--claro)}
@@ -80,12 +81,12 @@ h2 em{font-style:italic}
 .tema-n{margin:4px 0 0;font-size:12px;font-weight:600;color:var(--terracota)}
 .tema h3{margin:0 0 10px;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:26px;line-height:1.2;color:var(--petroleo)}
 .tema p{margin:0;font-size:15px;line-height:1.6;color:var(--texto)}
-.red{display:flex;flex-wrap:wrap;align-items:center;gap:16px 40px;padding-top:28px;border-top:1px solid #CFC2AB}
-.red-t{margin:0;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
-.red ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px 32px;flex:1 1 520px}
-.red li{display:flex;flex-direction:column;gap:2px;font-size:15px}
-.red li span{font-size:13px;color:var(--gris)}
-.red a{font-weight:500}
+.alianzas{display:flex;flex-wrap:wrap;align-items:center;gap:16px 40px;padding-top:28px;border-top:1px solid #CFC2AB}
+.alianzas-t{flex:0 0 auto;margin:0;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.alianzas ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px 32px;flex:1 1 300px;min-width:0}
+.alianzas li{display:flex;flex-direction:column;gap:2px;font-size:15px}
+.alianzas li span{font-size:13px;color:var(--gris)}
+.alianzas a{flex:0 0 auto;font-weight:500}
 
 /* escritos */
 .post{text-decoration:none;color:var(--tinta);border-top:3px solid var(--terracota);padding-top:22px;display:flex;flex-direction:column;gap:10px}
@@ -142,7 +143,7 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
 
 @media (max-width:640px){
   .wrap{padding:0 20px}
-  .sec{padding:72px 0}
+  .sec{padding-top:72px;padding-bottom:72px}
   .hero{padding-top:48px;padding-bottom:64px;gap:36px}
   .links{gap:6px 16px;font-size:14px}
   .pregunta .wrap,.contacto .wrap{padding-top:72px;padding-bottom:72px}
@@ -248,7 +249,7 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
 <div class="wrap sec" style="display:flex;flex-direction:column;gap:48px">
 <div class="head">
 <p class="num">03 · Agenda</p>
-<h2>Lo que me ocupa. <em>Lo que quiero mover.</em></h2>
+<h2>Lo que me ocupa. <em>Hacia dónde voy.</em></h2>
 </div>
 <div class="temas">
 <article class="tema"><p class="tema-n">01</p><div><h3>Gestión y liderazgo</h3><p>Cómo se distribuye el poder en las decisiones sanitarias y cómo se llega a esa mesa. Método para liderar con recursos finitos: tiempo, equipos y prioridades.</p></div></article>
@@ -256,8 +257,8 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
 <article class="tema"><p class="tema-n">03</p><div><h3>Políticas públicas y articulación</h3><p>Acercar a quienes gestionan, legislan y financian para que las buenas ideas se conviertan en normas que funcionen en todo el país, también en el interior.</p></div></article>
 <article class="tema"><p class="tema-n">04</p><div><h3>Datos, inteligencia artificial e innovación</h3><p>Usar mejor los datos y las herramientas digitales en la gestión sanitaria para que la innovación llegue de verdad a pacientes y equipos, también lejos de los grandes centros.</p></div></article>
 </div>
-<div class="red">
-<p class="red-t">Red y alianzas</p>
+<div class="alianzas">
+<p class="alianzas-t">Red y alianzas</p>
 <ul>
 <li><strong>Alianza Argentina por la Salud de las Mujeres</strong><span>Co-impulsora</span></li>
 <li><strong>Women in Global Health Argentina</strong><span>[Tu rol]</span></li>
