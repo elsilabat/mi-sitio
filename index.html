@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elsa Labat · Liderazgo femenino en salud</title>
+<meta name="description" content="Elsa Labat: liderazgo femenino en salud. Brechas, evidencia, gestión e incidencia desde la Patagonia, con mirada federal.">
+<meta property="og:title" content="Elsa Labat · Liderazgo femenino en salud">
+<meta property="og:description" content="Brechas · Evidencia · Gestión · Incidencia. Desde la Patagonia, con mirada federal.">
+<meta property="og:image" content="foto.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--petroleo:#1F4D4F;--terracota:#A4482A;--crema:#F4EDE1;--crema-2:#EBE1CF;--papel:#FBF7F0;--tinta:#1C2523;--texto:#3E4A47;--gris:#5A6461;--linea:#DED2BE;--claro:#E8B79F}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--crema);color:var(--tinta);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--petroleo)}a:hover{color:var(--terracota)}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.serif{font-family:Newsreader,Georgia,serif}
+.eyebrow{margin:0;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--terracota)}
+.num{margin:0;font-size:14px;font-weight:600;color:var(--terracota)}
+h2{margin:0;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(34px,4vw,46px);line-height:1.08;color:var(--petroleo)}
+.lead{margin:0;font-size:17px;line-height:1.6;color:var(--texto)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;font-weight:500;font-size:16px;text-decoration:none}
+.btn-solid{background:var(--petroleo);color:var(--crema)}.btn-solid:hover{background:#163a3b;color:var(--crema)}
+.btn-line{border:1.5px solid var(--petroleo);color:var(--petroleo)}.btn-line:hover{background:var(--petroleo);color:var(--crema)}
+section{scroll-margin-top:20px}
+.sec{padding:104px 0}
+.head{display:flex;flex-direction:column;gap:14px;max-width:660px}
+.headrow{display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;justify-content:space-between}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+
+/* nav */
+header{border-bottom:1px solid #D9CDB8}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;padding-bottom:20px}
+.brand{font-family:Newsreader,Georgia,serif;font-size:22px;font-weight:500;text-decoration:none;color:var(--tinta)}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;font-size:15px}
+.links a{text-decoration:none;color:var(--tinta)}
+.links .btn{min-height:44px;padding:0 20px;font-size:15px}
+
+/* hero */
+.hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:88px;padding-bottom:96px}
+.hero-text{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.hero h1{margin:0;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(44px,6vw,80px);line-height:1.02;letter-spacing:-.02em;color:var(--petroleo)}
+.hero-sub{margin:0;font-size:19px;line-height:1.6;color:var(--texto);max-width:560px}
+.hero-photo{flex:1 1 300px;max-width:420px;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:#E5D9C4}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+
+/* pregunta */
+.pregunta{background:var(--petroleo);color:var(--crema)}
+.pregunta .wrap{padding-top:96px;padding-bottom:96px;display:flex;flex-direction:column;gap:28px}
+.pregunta .eyebrow{color:var(--claro)}
+.pregunta p.q{margin:0;font-family:Newsreader,Georgia,serif;font-size:clamp(28px,3.6vw,48px);line-height:1.18;max-width:980px}
+.pregunta em{color:var(--claro)}
+
+/* evidencia */
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #BFB29C;background:transparent;color:var(--tinta);font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--petroleo);border-color:var(--petroleo);color:var(--crema)}
+.dato{background:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:32px;display:flex;flex-direction:column;gap:18px}
+.dato[hidden]{display:none}
+.tag{margin:0;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--petroleo)}
+.dato .cifra{margin:0;font-family:Newsreader,Georgia,serif;font-size:26px;line-height:1.25}
+.dato .lectura{margin:0;font-size:15px;line-height:1.55;color:var(--texto)}
+.dato .fuente{margin:auto 0 0;padding-top:14px;border-top:1px solid var(--linea);font-size:13px;color:var(--gris)}
+
+/* agenda */
+.agenda{background:var(--crema-2)}
+.col{display:flex;flex-direction:column;gap:20px}
+.col h3{margin:0;padding-bottom:14px;border-bottom:2px solid var(--petroleo);font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.item{display:flex;flex-direction:column;gap:6px}
+.item .t{margin:0;font-family:Newsreader,Georgia,serif;font-size:22px;line-height:1.25}
+.item .d{margin:0;font-size:15px;line-height:1.55;color:var(--texto)}
+
+/* escritos */
+.post{text-decoration:none;color:var(--tinta);border-top:3px solid var(--terracota);padding-top:22px;display:flex;flex-direction:column;gap:10px}
+.post .meta{font-size:13px;color:var(--gris)}
+.post .titulo{font-family:Newsreader,Georgia,serif;font-size:25px;line-height:1.25}
+.post .bajada{font-size:15px;line-height:1.55;color:var(--texto)}
+.btn-terra{background:var(--terracota);color:var(--papel)}.btn-terra:hover{background:#8a3b22;color:var(--papel)}
+
+/* participacion */
+.participacion{background:var(--papel);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.fila{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--linea)}
+.fila .f{flex:0 0 120px;font-size:14px;color:var(--gris)}
+.fila .e{flex:1 1 360px;min-width:0;font-family:Newsreader,Georgia,serif;font-size:22px}
+.fila .r{flex:0 1 200px;font-size:14px;font-weight:500;color:var(--petroleo)}
+.fila .l{flex:0 1 160px;font-size:14px;color:var(--gris)}
+
+/* sobre mi */
+.sobre{display:flex;flex-wrap:wrap;gap:48px 80px}
+.sobre .head{flex:1 1 300px}
+.sobre .bio{flex:2 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px;font-size:18px;line-height:1.7;color:#2E3836}
+.sobre .bio p{margin:0}
+
+/* contacto */
+.contacto{background:var(--petroleo);color:var(--crema)}
+.contacto .wrap{padding-top:104px;padding-bottom:104px;display:flex;flex-wrap:wrap;gap:56px 80px}
+.contacto h2{color:var(--crema);font-size:clamp(40px,4.5vw,52px)}
+.contacto .intro{flex:1 1 340px;display:flex;flex-direction:column;gap:18px}
+.contacto .intro p{margin:0;font-size:18px;line-height:1.6;color:#DCE6E3}
+.motivos{flex:1 1 420px;display:flex;flex-direction:column;gap:12px}
+.motivos .label{margin:0 0 4px;font-size:14px;font-weight:500}
+.motivo{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:16px 22px;border:1px solid #6E8F8C;border-radius:8px;text-decoration:none;color:var(--crema)}
+.motivo:hover{background:#2A5C5E;color:var(--crema)}
+.motivo strong{font-weight:600;font-size:17px}
+.motivo span{font-size:14px;color:#DCE6E3}
+.contacto a{color:var(--crema)}
+
+/* footer */
+footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;font-size:14px;color:var(--gris)}
+.redes{display:flex;align-items:center;gap:12px}
+.redes span{font-weight:500;color:var(--tinta)}
+.red{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--petroleo);border-radius:999px;color:var(--petroleo)}
+.red:hover{background:var(--petroleo);color:var(--crema)}
+
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .sec{padding:72px 0}
+  .hero{padding-top:48px;padding-bottom:64px;gap:36px}
+  .links{gap:6px 16px;font-size:14px}
+  .pregunta .wrap,.contacto .wrap{padding-top:72px;padding-bottom:72px}
+  .dato{padding:24px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav class="wrap" aria-label="Principal">
+<a href="#inicio" class="brand">Elsa Labat</a>
+<div class="links">
+<a href="#evidencia">Evidencia</a>
+<a href="#agenda">Agenda</a>
+<a href="#escritos">Escritos</a>
+<a href="#participacion">Participación pública</a>
+<a href="#sobre-mi">Sobre mí</a>
+<a href="#contacto" class="btn btn-solid">Conectemos</a>
+</div>
+</nav>
+</header>
+
+<main>
+
+<section id="inicio" class="wrap hero">
+<div class="hero-photo"><img src="foto.jpg" alt="Elsa Labat"></div>
+<div class="hero-text">
+<p class="eyebrow">Brechas · Evidencia · Gestión · Incidencia</p>
+<h1>Liderazgo femenino en salud</h1>
+<p class="hero-sub">CEO de Clínica Humana de Imágenes en General Roca, Río Negro. Co-impulsora de la Alianza Argentina por la Salud de las Mujeres en Women in Global Health Argentina. Desde la Patagonia, con mirada federal.</p>
+<div class="ctas">
+<a href="#evidencia" class="btn btn-solid">Ver la evidencia</a>
+<a href="#contacto" class="btn btn-line">Conectemos</a>
+</div>
+</div>
+</section>
+
+<section class="pregunta" aria-label="La pregunta que guía mi trabajo">
+<div class="wrap">
+<p class="eyebrow">La pregunta que guía mi trabajo</p>
+<p class="q">¿Qué cambia en la salud de las mujeres cuando más mujeres deciden, <em>y qué hace falta para que lleguen y se queden?</em></p>
+</div>
+</section>
+
+<!-- 01 · EVIDENCIA: para sumar un dato, copiá un bloque <article> completo y cambiá data-tema, la etiqueta y los textos -->
+<section id="evidencia" class="wrap sec" style="display:flex;flex-direction:column;gap:40px">
+<div class="headrow">
+<div class="head">
+<p class="num">01 · Evidencia</p>
+<h2>¿Y nosotras? La biblioteca de las brechas</h2>
+<p class="lead">Cada dato con su fuente, su fecha y una lectura desde el interior del país. Para citar, compartir y llevar a la mesa donde se decide.</p>
+</div>
+<div class="pills" role="group" aria-label="Filtrar por tema">
+<button type="button" class="pill" data-filtro="todas" aria-pressed="true">Todas</button>
+<button type="button" class="pill" data-filtro="salud" aria-pressed="false">Salud</button>
+<button type="button" class="pill" data-filtro="liderazgo" aria-pressed="false">Liderazgo</button>
+<button type="button" class="pill" data-filtro="investigacion" aria-pressed="false">Investigación</button>
+<button type="button" class="pill" data-filtro="cuidados" aria-pressed="false">Cuidados</button>
+<button type="button" class="pill" data-filtro="salarios" aria-pressed="false">Salarios</button>
+</div>
+</div>
+<div class="grid3">
+<article class="dato" data-tema="liderazgo">
+<p class="tag">Liderazgo</p>
+<p class="cifra">[DATO DE LA BRECHA, EN UNA FRASE]</p>
+<p class="lectura"><strong>Lectura federal:</strong> [qué significa este dato en la Patagonia o en el interior]</p>
+<p class="fuente">Fuente: [ORGANISMO · AÑO]</p>
+</article>
+<article class="dato" data-tema="investigacion">
+<p class="tag">Investigación</p>
+<p class="cifra">[DATO DE LA BRECHA, EN UNA FRASE]</p>
+<p class="lectura"><strong>Lectura federal:</strong> [qué significa este dato en la Patagonia o en el interior]</p>
+<p class="fuente">Fuente: [ORGANISMO · AÑO]</p>
+</article>
+<article class="dato" data-tema="cuidados">
+<p class="tag">Cuidados</p>
+<p class="cifra">[DATO DE LA BRECHA, EN UNA FRASE]</p>
+<p class="lectura"><strong>Lectura federal:</strong> [qué significa este dato en la Patagonia o en el interior]</p>
+<p class="fuente">Fuente: [ORGANISMO · AÑO]</p>
+</article>
+</div>
+</section>
+
+<section id="agenda" class="agenda">
+<div class="wrap sec" style="display:flex;flex-direction:column;gap:48px">
+<div class="head">
+<p class="num">02 · Agenda</p>
+<h2>Ver la brecha con datos. Cerrarla con método.</h2>
+</div>
+<div class="grid3" style="gap:40px">
+<div class="col">
+<h3>Temas prioritarios 2027</h3>
+<div class="item"><p class="t">[TEMA 1]</p><p class="d">Estado actual · mi postura · una propuesta concreta</p></div>
+<div class="item"><p class="t">[TEMA 2]</p><p class="d">Estado actual · mi postura · una propuesta concreta</p></div>
+<div class="item"><p class="t">[TEMA 3]</p><p class="d">Estado actual · mi postura · una propuesta concreta</p></div>
+</div>
+<div class="col">
+<h3>Gestión real</h3>
+<div class="item"><p class="t">Tiempo y foco</p><p class="d">Cómo ordeno la semana dirigiendo una clínica y sosteniendo una agenda pública.</p></div>
+<div class="item"><p class="t">Mi caja de herramientas</p><p class="d">Lo que uso de verdad, para qué y por qué.</p></div>
+<div class="item"><p class="t">Negociar con método</p><p class="d">Marcos y aprendizajes de negociar con financiadores en el sistema real.</p></div>
+</div>
+<div class="col">
+<h3>Red y alianzas</h3>
+<div class="item"><p class="t">Alianza Argentina por la Salud de las Mujeres</p><p class="d">Co-impulsora. [Una línea sobre qué hace la Alianza]</p></div>
+<div class="item"><p class="t">Women in Global Health Argentina</p><p class="d">[Tu rol en una línea]</p></div>
+<div class="item"><p class="t">Consulta Nacional Lo que las Mujeres Necesitan</p><p class="d">[Tu rol en una línea]</p></div>
+<a href="#contacto" style="margin-top:6px;font-weight:500">Si estás trabajando en esto, conectemos →</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="escritos" class="wrap sec" style="display:flex;flex-direction:column;gap:40px">
+<div class="headrow">
+<div class="head">
+<p class="num">03 · Escritos</p>
+<h2>En Substack</h2>
+<p class="lead">Gestión en salud, productividad, financiamiento y liderazgo, escrito desde adentro del sistema.</p>
+</div>
+<a href="[LINK-A-TU-SUBSTACK]" class="btn btn-terra">Suscribirme en Substack</a>
+</div>
+<div class="grid3">
+<a href="[LINK-AL-POST]" class="post"><span class="meta">[FECHA] · Gestión real</span><span class="titulo">[Título del último post]</span><span class="bajada">[Bajada del post]</span></a>
+<a href="[LINK-AL-POST]" class="post"><span class="meta">[FECHA] · Brechas</span><span class="titulo">[Título del post anterior]</span><span class="bajada">[Bajada del post]</span></a>
+<a href="[LINK-AL-POST]" class="post"><span class="meta">[FECHA] · Liderazgo</span><span class="titulo">[Título del post anterior]</span><span class="bajada">[Bajada del post]</span></a>
+</div>
+</section>
+
+<!-- 04 · PARTICIPACIÓN: para sumar una charla, copiá un bloque <div class="fila"> completo -->
+<section id="participacion" class="participacion">
+<div class="wrap sec" style="display:flex;flex-direction:column;gap:40px">
+<div class="head">
+<p class="num">04 · Participación pública</p>
+<h2>Charlas, paneles y prensa</h2>
+</div>
+<div>
+<div class="fila"><span class="f">[MES 2026]</span><span class="e">[Nombre del evento o congreso]</span><span class="r">[Panelista]</span><span class="l">[Ciudad]</span></div>
+<div class="fila"><span class="f">[MES 2026]</span><span class="e">[Nombre del evento o congreso]</span><span class="r">[Moderadora]</span><span class="l">[Ciudad]</span></div>
+<div class="fila"><span class="f">[MES 2026]</span><span class="e">[Entrevista o nota de prensa]</span><span class="r">[Medio]</span><span class="l">[Ciudad]</span></div>
+<div class="fila"><span class="f">[MES 2026]</span><span class="e">[Nombre del evento o congreso]</span><span class="r">[Disertante]</span><span class="l">[Ciudad]</span></div>
+</div>
+</div>
+</section>
+
+<section id="sobre-mi" class="wrap sec sobre">
+<div class="head">
+<p class="num">05 · Sobre mí</p>
+<h2>Gestión, desde adentro del sistema</h2>
+</div>
+<div class="bio">
+<p>Desde 2021 dirijo Clínica Humana de Imágenes, la clínica de diagnóstico por imágenes que fundó mi abuelo Eduardo en General Roca, Río Negro. Antes lideré equipos en una consultora de investigación de mercado de Estados Unidos.</p>
+<p>Soy licenciada en Relaciones Internacionales y tengo un MBA. En Women in Global Health Argentina co-impulso la Alianza Argentina por la Salud de las Mujeres y llevo a esa red la mirada de la Patagonia.</p>
+<p>[Un párrafo tuyo: por qué te importa que más mujeres decidan en salud.]</p>
+</div>
+</section>
+
+<section id="contacto" class="contacto">
+<div class="wrap">
+<div class="intro">
+<h2>Conectemos</h2>
+<p>Si estás armando un panel, escribiendo sobre estos temas o trabajando para cerrar alguna de estas brechas, escribime.</p>
+</div>
+<div class="motivos">
+<p class="label">Te escribo por…</p>
+<a class="motivo" href="mailto:elsisanchezlabat@gmail.com?subject=Invitaci%C3%B3n%20a%20charla%20o%20panel"><strong>Charla o panel</strong><span>Escribime →</span></a>
+<a class="motivo" href="mailto:elsisanchezlabat@gmail.com?subject=Consulta%20de%20prensa"><strong>Prensa</strong><span>Escribime →</span></a>
+<a class="motivo" href="mailto:elsisanchezlabat@gmail.com?subject=Propuesta%20de%20alianza%20o%20proyecto"><strong>Alianza o proyecto</strong><span>Escribime →</span></a>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap">
+<span>Elsa Labat · Liderazgo femenino en salud · General Roca, Río Negro</span>
+<div class="redes">
+<span>Seguime</span>
+<a class="red" href="https://www.linkedin.com/in/elsacamilasanchezlabat/" target="_blank" rel="noopener" aria-label="LinkedIn de Elsa Labat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="8" y1="10.5" x2="8" y2="16.5"/><circle cx="8" cy="7.5" r="0.6"/><path d="M12 16.5v-6M12 13a2.5 2.5 0 0 1 5 0v3.5"/></svg></a>
+<a class="red" href="https://www.instagram.com/elsislabat/" target="_blank" rel="noopener" aria-label="Instagram de Elsa Labat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6"/></svg></a>
+</div>
+</div>
+</footer>
+
+<script>
+// Filtro de la biblioteca de evidencia
+document.querySelectorAll('.pill').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var f = btn.dataset.filtro;
+    document.querySelectorAll('.pill').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+    document.querySelectorAll('.dato').forEach(function (d) { d.hidden = !(f === 'todas' || d.dataset.tema === f); });
+  });
+});
+</script>
+</body>
+</html>
