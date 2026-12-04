@@ -74,11 +74,18 @@ nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between
 
 /* agenda */
 .agenda{background:var(--crema-2)}
-.col{display:flex;flex-direction:column;gap:20px}
-.col h3{margin:0;padding-bottom:14px;border-bottom:2px solid var(--petroleo);font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-.item{display:flex;flex-direction:column;gap:6px}
-.item .t{margin:0;font-family:Newsreader,Georgia,serif;font-size:22px;line-height:1.25}
-.item .d{margin:0;font-size:15px;line-height:1.55;color:var(--texto)}
+h2 em{font-style:italic}
+.temas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
+.tema{display:flex;gap:18px;background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:28px 30px}
+.tema-n{margin:4px 0 0;font-size:12px;font-weight:600;color:var(--terracota)}
+.tema h3{margin:0 0 10px;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:26px;line-height:1.2;color:var(--petroleo)}
+.tema p{margin:0;font-size:15px;line-height:1.6;color:var(--texto)}
+.red{display:flex;flex-wrap:wrap;align-items:center;gap:16px 40px;padding-top:28px;border-top:1px solid #CFC2AB}
+.red-t{margin:0;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.red ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px 32px;flex:1 1 520px}
+.red li{display:flex;flex-direction:column;gap:2px;font-size:15px}
+.red li span{font-size:13px;color:var(--gris)}
+.red a{font-weight:500}
 
 /* escritos */
 .post{text-decoration:none;color:var(--tinta);border-top:3px solid var(--terracota);padding-top:22px;display:flex;flex-direction:column;gap:10px}
@@ -96,6 +103,7 @@ nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between
 .fila .l{flex:0 1 160px;font-size:14px;color:var(--gris)}
 
 /* sobre mi */
+.banda-papel{background:var(--papel);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
 .sobre{display:flex;flex-wrap:wrap;gap:48px 80px}
 .sobre .head{flex:1 1 300px}
 .sobre .bio{flex:2 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px;font-size:18px;line-height:1.7;color:#2E3836}
@@ -149,10 +157,10 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
 <a href="#inicio" class="brand">Elsa Labat</a>
 <div class="links">
 <a href="#evidencia">Evidencia</a>
+<a href="#sobre-mi">Sobre mí</a>
 <a href="#agenda">Agenda</a>
 <a href="#escritos">Escritos</a>
 <a href="#participacion">Participación pública</a>
-<a href="#sobre-mi">Sobre mí</a>
 <a href="#contacto" class="btn btn-solid">Conectemos</a>
 </div>
 </nav>
@@ -222,32 +230,40 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
 </div>
 </section>
 
+<section id="sobre-mi" class="banda-papel">
+<div class="wrap sec sobre">
+<div class="head">
+<p class="num">02 · Sobre mí</p>
+<h2>Gestión, desde adentro del sistema</h2>
+</div>
+<div class="bio">
+<p>Desde 2021 dirijo Clínica Humana de Imágenes, la clínica de diagnóstico por imágenes que fundó mi abuelo Eduardo en General Roca, Río Negro. Antes lideré equipos en una consultora de investigación de mercado de Estados Unidos.</p>
+<p>Soy licenciada en Relaciones Internacionales y tengo un MBA. En Women in Global Health Argentina co-impulso la Alianza Argentina por la Salud de las Mujeres y llevo a esa red la mirada de la Patagonia.</p>
+<p>[Un párrafo tuyo: por qué te importa que más mujeres decidan en salud.]</p>
+</div>
+</div>
+</section>
+
 <section id="agenda" class="agenda">
 <div class="wrap sec" style="display:flex;flex-direction:column;gap:48px">
 <div class="head">
-<p class="num">02 · Agenda</p>
-<h2>Ver la brecha con datos. Cerrarla con método.</h2>
+<p class="num">03 · Agenda</p>
+<h2>Lo que me ocupa. <em>Lo que quiero mover.</em></h2>
 </div>
-<div class="grid3" style="gap:40px">
-<div class="col">
-<h3>Temas prioritarios 2027</h3>
-<div class="item"><p class="t">[TEMA 1]</p><p class="d">Estado actual · mi postura · una propuesta concreta</p></div>
-<div class="item"><p class="t">[TEMA 2]</p><p class="d">Estado actual · mi postura · una propuesta concreta</p></div>
-<div class="item"><p class="t">[TEMA 3]</p><p class="d">Estado actual · mi postura · una propuesta concreta</p></div>
+<div class="temas">
+<article class="tema"><p class="tema-n">01</p><div><h3>Gestión y liderazgo</h3><p>Cómo se distribuye el poder en las decisiones sanitarias y cómo se llega a esa mesa. Método para liderar con recursos finitos: tiempo, equipos y prioridades.</p></div></article>
+<article class="tema"><p class="tema-n">02</p><div><h3>Salud de las mujeres en la agenda pública</h3><p>Que deje de ser un tema de nicho y se convierta en prioridad política nacional, con datos que lo sostengan. Lo impulso desde la Alianza Argentina por la Salud de las Mujeres.</p></div></article>
+<article class="tema"><p class="tema-n">03</p><div><h3>Políticas públicas y articulación</h3><p>Acercar a quienes gestionan, legislan y financian para que las buenas ideas se conviertan en normas que funcionen en todo el país, también en el interior.</p></div></article>
+<article class="tema"><p class="tema-n">04</p><div><h3>Datos, inteligencia artificial e innovación</h3><p>Usar mejor los datos y las herramientas digitales en la gestión sanitaria para que la innovación llegue de verdad a pacientes y equipos, también lejos de los grandes centros.</p></div></article>
 </div>
-<div class="col">
-<h3>Gestión real</h3>
-<div class="item"><p class="t">Tiempo y foco</p><p class="d">Cómo ordeno la semana dirigiendo una clínica y sosteniendo una agenda pública.</p></div>
-<div class="item"><p class="t">Mi caja de herramientas</p><p class="d">Lo que uso de verdad, para qué y por qué.</p></div>
-<div class="item"><p class="t">Negociar con método</p><p class="d">Marcos y aprendizajes de negociar con financiadores en el sistema real.</p></div>
-</div>
-<div class="col">
-<h3>Red y alianzas</h3>
-<div class="item"><p class="t">Alianza Argentina por la Salud de las Mujeres</p><p class="d">Co-impulsora. [Una línea sobre qué hace la Alianza]</p></div>
-<div class="item"><p class="t">Women in Global Health Argentina</p><p class="d">[Tu rol en una línea]</p></div>
-<div class="item"><p class="t">Consulta Nacional Lo que las Mujeres Necesitan</p><p class="d">[Tu rol en una línea]</p></div>
-<a href="#contacto" style="margin-top:6px;font-weight:500">Si estás trabajando en esto, conectemos →</a>
-</div>
+<div class="red">
+<p class="red-t">Red y alianzas</p>
+<ul>
+<li><strong>Alianza Argentina por la Salud de las Mujeres</strong><span>Co-impulsora</span></li>
+<li><strong>Women in Global Health Argentina</strong><span>[Tu rol]</span></li>
+<li><strong>Consulta Nacional Lo que las Mujeres Necesitan</strong><span>[Tu rol]</span></li>
+</ul>
+<a href="#contacto">Si estás trabajando en esto, conectemos →</a>
 </div>
 </div>
 </section>
@@ -255,7 +271,7 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
 <section id="escritos" class="wrap sec" style="display:flex;flex-direction:column;gap:40px">
 <div class="headrow">
 <div class="head">
-<p class="num">03 · Escritos</p>
+<p class="num">04 · Escritos</p>
 <h2>En Substack</h2>
 <p class="lead">Gestión en salud, productividad, financiamiento y liderazgo, escrito desde adentro del sistema.</p>
 </div>
@@ -268,11 +284,11 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
 </div>
 </section>
 
-<!-- 04 · PARTICIPACIÓN: para sumar una charla, copiá un bloque <div class="fila"> completo -->
+<!-- 05 · PARTICIPACIÓN: para sumar una charla, copiá un bloque <div class="fila"> completo -->
 <section id="participacion" class="participacion">
 <div class="wrap sec" style="display:flex;flex-direction:column;gap:40px">
 <div class="head">
-<p class="num">04 · Participación pública</p>
+<p class="num">05 · Participación pública</p>
 <h2>Charlas, paneles y prensa</h2>
 </div>
 <div>
@@ -281,18 +297,6 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
 <div class="fila"><span class="f">[MES 2026]</span><span class="e">[Entrevista o nota de prensa]</span><span class="r">[Medio]</span><span class="l">[Ciudad]</span></div>
 <div class="fila"><span class="f">[MES 2026]</span><span class="e">[Nombre del evento o congreso]</span><span class="r">[Disertante]</span><span class="l">[Ciudad]</span></div>
 </div>
-</div>
-</section>
-
-<section id="sobre-mi" class="wrap sec sobre">
-<div class="head">
-<p class="num">05 · Sobre mí</p>
-<h2>Gestión, desde adentro del sistema</h2>
-</div>
-<div class="bio">
-<p>Desde 2021 dirijo Clínica Humana de Imágenes, la clínica de diagnóstico por imágenes que fundó mi abuelo Eduardo en General Roca, Río Negro. Antes lideré equipos en una consultora de investigación de mercado de Estados Unidos.</p>
-<p>Soy licenciada en Relaciones Internacionales y tengo un MBA. En Women in Global Health Argentina co-impulso la Alianza Argentina por la Salud de las Mujeres y llevo a esa red la mirada de la Patagonia.</p>
-<p>[Un párrafo tuyo: por qué te importa que más mujeres decidan en salud.]</p>
 </div>
 </section>
 
