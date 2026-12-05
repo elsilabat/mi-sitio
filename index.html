@@ -67,13 +67,19 @@ header nav.wrap{padding-top:18px;padding-bottom:18px}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pill{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #BFB29C;background:transparent;color:var(--tinta);font:inherit;font-size:14px;font-weight:500;cursor:pointer}
 .pill[aria-pressed="true"]{background:var(--petroleo);border-color:var(--petroleo);color:var(--crema)}
-.dato{background:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:32px;display:flex;flex-direction:column;gap:18px}
+.datos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.dato{background:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:26px 28px;display:flex;flex-direction:column;gap:12px}
 .dato[hidden]{display:none}
 .tag{margin:0;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--petroleo)}
-.dato .cifra{margin:0;font-family:Newsreader,Georgia,serif;font-size:22px;line-height:1.3}
-.num-grande{display:block;margin-bottom:6px;font-size:clamp(48px,5vw,64px);line-height:1;color:var(--terracota)}
+.dato .cifra{margin:0;font-family:Newsreader,Georgia,serif;font-size:20px;line-height:1.3}
+.num-grande{display:block;margin-bottom:6px;font-size:clamp(38px,3.6vw,50px);line-height:1;color:var(--terracota)}
 .dato .lectura{margin:0;font-size:15px;line-height:1.55;color:var(--texto)}
-.dato .fuente{margin:auto 0 0;padding-top:14px;border-top:1px solid var(--linea);font-size:13px;color:var(--gris)}
+.pie-dato{margin-top:auto;padding-top:12px;border-top:1px solid var(--linea);display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
+.dato .fuente{margin:0;font-size:12.5px;line-height:1.45;color:var(--gris)}
+.copiar{flex:0 0 auto;min-height:36px;padding:0 14px;border:1px solid #BFB29C;border-radius:999px;background:transparent;font:inherit;font-size:13px;font-weight:500;color:var(--petroleo);cursor:pointer;white-space:nowrap}
+.copiar:hover{border-color:var(--petroleo);background:var(--petroleo);color:var(--crema)}
+.copiar.ok{border-color:var(--petroleo);background:var(--petroleo);color:var(--crema)}
+.sumar-link{align-self:flex-start;font-weight:500;font-size:15px}
 
 /* agenda */
 .agenda{background:var(--crema-2)}
@@ -143,6 +149,12 @@ h2 em{font-style:italic}
 .campo textarea{resize:vertical}
 .campo input:focus,.campo select:focus,.campo textarea:focus{outline:2px solid var(--claro);outline-offset:1px}
 .trampa{display:none}
+.campo[hidden]{display:none}
+.comunidad{margin-top:18px;padding-top:24px;border-top:1px solid #4E7A7B;display:flex;flex-direction:column;gap:10px}
+.contacto .intro .comunidad p{font-size:16px}
+.contacto .intro .comunidad .comunidad-t{font-family:Newsreader,Georgia,serif;font-size:24px;line-height:1.3;color:var(--crema)}
+.btn-comunidad{align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:1.5px solid var(--claro);border-radius:999px;text-decoration:none;font-weight:500;color:var(--crema)}
+.btn-comunidad:hover{background:var(--claro);color:var(--petroleo)}
 .estado{margin:0;font-size:16px;line-height:1.5;color:var(--claro)}
 .gracias{display:flex;flex-direction:column;gap:12px;flex:1 1 420px}
 .gracias h3{margin:0;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:32px;color:var(--crema)}
@@ -165,7 +177,10 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
   .hero{padding-top:48px;padding-bottom:64px;gap:36px}
   .links{gap:6px 16px;font-size:14px}
   .pregunta .wrap,.contacto .wrap{padding-top:72px;padding-bottom:72px}
-  .dato{padding:24px}
+  .dato{padding:22px}
+  .datos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;gap:14px;margin:0 -20px;padding:0 20px 8px}
+  .datos .dato{flex:0 0 84%;scroll-snap-align:start}
+  .pie-dato{flex-direction:column;align-items:flex-start}
 }
 </style>
 </head>
@@ -211,7 +226,7 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
 </div>
 </section>
 
-<!-- 01 · EVIDENCIA: para sumar un dato, copiá un bloque <article> completo y cambiá data-tema, la etiqueta y los textos -->
+<!-- 01 · EVIDENCIA: para sumar un dato, copiá un bloque <article> completo y cambiá data-tema, data-cita, la etiqueta y los textos -->
 <section id="evidencia" class="wrap sec" style="display:flex;flex-direction:column;gap:40px">
 <div class="headrow">
 <div class="head">
@@ -223,29 +238,37 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
 <button type="button" class="pill" data-filtro="todas" aria-pressed="true">Todas</button>
 <button type="button" class="pill" data-filtro="salud" aria-pressed="false">Salud</button>
 <button type="button" class="pill" data-filtro="liderazgo" aria-pressed="false">Liderazgo</button>
+<button type="button" class="pill" data-filtro="cuidados" aria-pressed="false">Cuidados</button>
 <button type="button" class="pill" data-filtro="trabajo" aria-pressed="false">Trabajo e ingresos</button>
 </div>
 </div>
-<div class="grid3">
-<article class="dato" data-tema="liderazgo">
+<div class="datos">
+<article class="dato" data-tema="liderazgo" data-cita="El 83% de las legisladoras y concejalas de Argentina vivió violencia política durante su mandato actual. Fuente: ONU Mujeres Argentina (2026). Estudio de prevalencia de violencia contra las mujeres en política en Argentina. Vía elsalabat.com.ar">
 <p class="tag">Liderazgo</p>
 <p class="cifra"><span class="num-grande">83%</span>de las legisladoras y concejalas de Argentina vivió violencia política durante su mandato actual.</p>
 <p class="lectura">Entre las concejalas, que ocupan la puerta de entrada a la política en cada ciudad del país, la cifra es 82,4%. Si queremos más mujeres decidiendo, el problema empieza en lo local.</p>
-<p class="fuente">Fuente: ONU Mujeres Argentina (2026). Estudio de prevalencia de violencia contra las mujeres en política en Argentina.</p>
+<div class="pie-dato"><p class="fuente">Fuente: ONU Mujeres Argentina (2026). Estudio de prevalencia de violencia contra las mujeres en política en Argentina.</p><button type="button" class="copiar" aria-label="Copiar cita de este dato">Copiar cita</button></div>
 </article>
-<article class="dato" data-tema="salud">
+<article class="dato" data-tema="salud" data-cita="Las mujeres reciben el diagnóstico de diabetes y otras enfermedades metabólicas 4,5 años más tarde que los varones; en cáncer, 2,5 años. Fuente: Westergaard et al., Nature Communications (2019). Universidad de Copenhague, datos de 6,9 millones de personas en Dinamarca. Vía elsalabat.com.ar">
 <p class="tag">Salud</p>
 <p class="cifra"><span class="num-grande">4,5 años</span>más tarde que los varones reciben las mujeres el diagnóstico de diabetes y otras enfermedades metabólicas. En cáncer, 2,5 años.</p>
 <p class="lectura">El patrón se repite en 770 enfermedades, en un país con acceso universal. La pregunta para Argentina es cuánto más pesa cuando, además, hay que recorrer cientos de kilómetros para llegar a un estudio.</p>
-<p class="fuente">Fuente: Westergaard et al., Nature Communications (2019). Universidad de Copenhague, datos de 6,9 millones de personas en Dinamarca.</p>
+<div class="pie-dato"><p class="fuente">Fuente: Westergaard et al., Nature Communications (2019). Universidad de Copenhague, datos de 6,9 millones de personas en Dinamarca.</p><button type="button" class="copiar" aria-label="Copiar cita de este dato">Copiar cita</button></div>
 </article>
-<article class="dato" data-tema="trabajo">
+<article class="dato" data-tema="cuidados" data-cita="7 de cada 10 mujeres posterga algo de su salud; 6 de cada 10 lo hace por estar cuidando a otras personas. Fuente: Consulta Nacional “Lo que las Mujeres Necesitan”, Women in Global Health Argentina (corte octubre 2026). Vía elsalabat.com.ar">
+<p class="tag">Cuidados</p>
+<p class="cifra"><span class="num-grande">7 de cada 10</span>mujeres posterga algo de su salud. 6 de cada 10 lo hace por estar cuidando a otras personas.</p>
+<p class="lectura">El tiempo para cuidarse compite con el tiempo de cuidar a otros, y cuanto más lejos queda el sistema de salud, más caro se vuelve ese tiempo.</p>
+<div class="pie-dato"><p class="fuente">Fuente: Consulta Nacional “Lo que las Mujeres Necesitan”, Women in Global Health Argentina (corte octubre 2026).</p><button type="button" class="copiar" aria-label="Copiar cita de este dato">Copiar cita</button></div>
+</article>
+<article class="dato" data-tema="trabajo" data-cita="Argentina retrocedió ocho lugares en el Índice Global de Brecha de Género 2026 y quedó en el puesto 45 de 145 países. Fuente: Foro Económico Mundial, Global Gender Gap Report 2026. Vía elsalabat.com.ar">
 <p class="tag">Trabajo e ingresos</p>
 <p class="cifra"><span class="num-grande">Puesto 45</span>de 145 países: Argentina retrocedió ocho lugares en el Índice Global de Brecha de Género 2026.</p>
 <p class="lectura">Tiene paridad total en educación, pero no logra convertir esa formación en trabajo, ingresos y liderazgo. El talento está; lo que falla es el paso siguiente.</p>
-<p class="fuente">Fuente: Foro Económico Mundial, Global Gender Gap Report 2026.</p>
+<div class="pie-dato"><p class="fuente">Fuente: Foro Económico Mundial, Global Gender Gap Report 2026.</p><button type="button" class="copiar" aria-label="Copiar cita de este dato">Copiar cita</button></div>
 </article>
 </div>
+<a href="#contacto" class="sumar-link" data-sumar>¿Tenés un dato para sumar? Sumalo a la biblioteca →</a>
 </section>
 
 <section id="sobre-mi" class="banda-papel">
@@ -337,6 +360,11 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
 <div class="intro">
 <h2>Conectemos</h2>
 <p>Si estás armando un panel, escribiendo sobre estos temas o trabajando en algún proyecto para cerrar alguna de estas brechas, escribime.</p>
+<div class="comunidad">
+<p class="comunidad-t">La biblioteca es abierta y la construimos entre todos.</p>
+<p>Si tenés un dato con fuente, sumalo y quedará publicado con tu nombre en el repositorio de datos.</p>
+<a href="#contacto" class="btn-comunidad" data-sumar>Sumar un dato →</a>
+</div>
 </div>
 <!-- Formulario de contacto vía Web3Forms: los mensajes llegan a elsisanchezlabat@gmail.com -->
 <form class="form" id="form-contacto" action="https://api.web3forms.com/submit" method="POST">
@@ -351,6 +379,7 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
 <option>Charla o panel</option>
 <option>Prensa</option>
 <option>Alianza o proyecto</option>
+<option>Sumar un dato a la biblioteca</option>
 <option>Otro</option>
 </select>
 </div>
@@ -358,6 +387,7 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
 <div class="campo"><label for="c-nombre">Nombre</label><input id="c-nombre" name="nombre" type="text" autocomplete="name" required></div>
 <div class="campo"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
 </div>
+<div class="campo" id="campo-fuente" hidden><label for="c-fuente">Link a la fuente del dato</label><input id="c-fuente" name="fuente" type="url" placeholder="https://"></div>
 <div class="campo"><label for="c-msg">Mensaje</label><textarea id="c-msg" name="mensaje" rows="5" required></textarea></div>
 <button type="submit" class="enviar">Enviar mensaje</button>
 <p class="estado" id="form-estado" role="status" aria-live="polite"></p>
@@ -388,6 +418,26 @@ document.querySelectorAll('.pill').forEach(function (btn) {
     document.querySelectorAll('.dato').forEach(function (d) { d.hidden = !(f === 'todas' || d.dataset.tema === f); });
   });
 });
+// Copiar cita
+document.querySelectorAll('.copiar').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var cita = btn.closest('.dato').dataset.cita;
+    var listo = function () { btn.textContent = 'Copiada ✓'; btn.classList.add('ok'); setTimeout(function () { btn.textContent = 'Copiar cita'; btn.classList.remove('ok'); }, 2200); };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(cita).then(listo); }
+    else { var t = document.createElement('textarea'); t.value = cita; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); listo(); } catch (e) {} t.remove(); }
+  });
+});
+// Sumar un dato: preselecciona el motivo y muestra el campo de fuente
+(function () {
+  var sel = document.getElementById('c-motivo'), campo = document.getElementById('campo-fuente'), inp = document.getElementById('c-fuente');
+  if (!sel) return;
+  var DATO = 'Sumar un dato a la biblioteca';
+  function actualizar() { var es = sel.value === DATO; campo.hidden = !es; inp.required = es; }
+  sel.addEventListener('change', actualizar);
+  document.querySelectorAll('[data-sumar]').forEach(function (a) {
+    a.addEventListener('click', function () { sel.value = DATO; actualizar(); setTimeout(function () { sel.focus(); }, 400); });
+  });
+})();
 // Envío del formulario sin salir de la página
 (function () {
   var form = document.getElementById('form-contacto');
