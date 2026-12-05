@@ -80,6 +80,8 @@ header nav.wrap{padding-top:18px;padding-bottom:18px}
 h2 em{font-style:italic}
 .temas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
 .tema{display:flex;gap:18px;background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:28px 30px}
+.tema-centro{grid-column:1/-1;justify-self:center;width:min(100%,calc(50% - 10px))}
+@media (max-width:920px){.tema-centro{width:100%}}
 .tema-n{margin:4px 0 0;font-size:12px;font-weight:600;color:var(--terracota)}
 .tema h3{margin:0 0 10px;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:26px;line-height:1.2;color:var(--petroleo)}
 .tema p{margin:0;font-size:15px;line-height:1.6;color:var(--texto)}
@@ -262,10 +264,11 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
 <h2>Lo que me ocupa. <em>Hacia dónde voy.</em></h2>
 </div>
 <div class="temas">
-<article class="tema"><p class="tema-n">01</p><div><h3>Gestión y liderazgo</h3><p>Cómo se distribuye el poder en las decisiones sanitarias y cómo se llega a esa mesa. Método para liderar con recursos finitos: tiempo, equipos y prioridades.</p></div></article>
+<article class="tema"><p class="tema-n">01</p><div><h3>Gestión y liderazgo</h3><p>Cómo se distribuye el poder en las decisiones y cómo se llega a la mesa. Método para liderar con recursos finitos: tiempo, equipos y prioridades.</p></div></article>
 <article class="tema"><p class="tema-n">02</p><div><h3>Salud de las mujeres en la agenda pública</h3><p>Que deje de ser un tema de nicho y se convierta en prioridad política nacional, con datos que lo sostengan. Lo impulso desde la Alianza Argentina por la Salud de la Mujer.</p></div></article>
 <article class="tema"><p class="tema-n">03</p><div><h3>Políticas públicas y articulación</h3><p>Acercar a quienes gestionan, legislan y financian para que las buenas ideas se conviertan en normas que funcionen en todo el país, también en el interior.</p></div></article>
 <article class="tema"><p class="tema-n">04</p><div><h3>Datos, inteligencia artificial e innovación</h3><p>Usar mejor los datos y las herramientas digitales en la gestión sanitaria para que la innovación llegue de verdad a pacientes y equipos, también lejos de los grandes centros.</p></div></article>
+<article class="tema tema-centro"><p class="tema-n">05</p><div><h3>Actores, redes y sinergia</h3><p>La salud no se resuelve solo en salud. Construir puentes con distintos sectores (energía, alimentos, sector público) para entender mejor cómo vive, trabaja y se enferma la población, y decidir con esa información.</p></div></article>
 </div>
 <div class="alianzas">
 <p class="alianzas-t">Red y alianzas</p>
@@ -287,14 +290,14 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
 <h2>En Substack</h2>
 <p class="lead">Liderazgo, gestión y políticas de salud, escrito desde adentro del sistema.</p>
 </div>
-<a href="https://elsisanchezlabat.substack.com/" target="_blank" rel="noopener" class="btn btn-terra">Suscribirme en Substack</a>
+<a href="https://elsalabat.substack.com/" target="_blank" rel="noopener" class="btn btn-terra">Suscribirme en Substack</a>
 </div>
 <div class="grid3">
-<a href="https://elsisanchezlabat.substack.com/p/mas-alla-de-tener-razon" target="_blank" rel="noopener" class="post"><span class="meta">Dic 2026 · Políticas públicas</span><span class="titulo">Más allá de tener razón</span><span class="bajada">Por qué la evidencia sola no ordena la agenda sanitaria, y qué nos toca a quienes trabajamos en el sector.</span></a>
-<a href="https://elsisanchezlabat.substack.com/p/talento-talante-y-el-liderazgo-que" target="_blank" rel="noopener" class="post"><span class="meta">Sep 2026 · Liderazgo</span><span class="titulo">Talento, talante y el liderazgo que ya no vive en el organigrama</span><span class="bajada">Redarquías, rinocerontes grises y dos mitos sobre los equipos de trabajo que hay que dejar de repetir.</span></a>
-<a href="https://elsisanchezlabat.substack.com/p/la-desigualdad-del-tiempo-la-carga" target="_blank" rel="noopener" class="post"><span class="meta">Mar 2025 · Brechas</span><span class="titulo">La (Des)igualdad del Tiempo: La Carga Invisible de las Mujeres</span><span class="bajada">El precio del tiempo: la carga intangible que sostiene el mundo.</span></a>
+<a href="https://elsalabat.substack.com/p/mas-alla-de-tener-razon" target="_blank" rel="noopener" class="post"><span class="meta">Dic 2026 · Políticas públicas</span><span class="titulo">Más allá de tener razón</span><span class="bajada">Por qué la evidencia sola no ordena la agenda sanitaria, y qué nos toca a quienes trabajamos en el sector.</span></a>
+<a href="https://elsalabat.substack.com/p/talento-talante-y-el-liderazgo-que" target="_blank" rel="noopener" class="post"><span class="meta">Sep 2026 · Liderazgo</span><span class="titulo">Talento, talante y el liderazgo que ya no vive en el organigrama</span><span class="bajada">Redarquías, rinocerontes grises y dos mitos sobre los equipos de trabajo que hay que dejar de repetir.</span></a>
+<a href="https://elsalabat.substack.com/p/la-desigualdad-del-tiempo-la-carga" target="_blank" rel="noopener" class="post"><span class="meta">Mar 2025 · Brechas</span><span class="titulo">La (Des)igualdad del Tiempo: La Carga Invisible de las Mujeres</span><span class="bajada">El precio del tiempo: la carga intangible que sostiene el mundo.</span></a>
 </div>
-<a href="https://elsisanchezlabat.substack.com/" target="_blank" rel="noopener" class="todos-link">Todos mis escritos →</a>
+<a href="https://elsalabat.substack.com/" target="_blank" rel="noopener" class="todos-link">Todos mis escritos →</a>
 </section>
 
 <!-- 05 · PARTICIPACIÓN: para sumar una charla, copiá un bloque <div class="fila"> completo -->
@@ -362,7 +365,7 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
 <span>Seguime</span>
 <a class="red" href="https://www.linkedin.com/in/elsacamilasanchezlabat/" target="_blank" rel="noopener" aria-label="LinkedIn de Elsa Labat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="8" y1="10.5" x2="8" y2="16.5"/><circle cx="8" cy="7.5" r="0.6"/><path d="M12 16.5v-6M12 13a2.5 2.5 0 0 1 5 0v3.5"/></svg></a>
 <a class="red" href="https://www.instagram.com/elsislabat/" target="_blank" rel="noopener" aria-label="Instagram de Elsa Labat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6"/></svg></a>
-<a class="sub-link" href="https://elsisanchezlabat.substack.com/" target="_blank" rel="noopener">Substack ↗</a>
+<a class="sub-link" href="https://elsalabat.substack.com/" target="_blank" rel="noopener">Substack ↗</a>
 </div>
 </div>
 </footer>
