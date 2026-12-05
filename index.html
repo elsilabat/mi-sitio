@@ -114,12 +114,17 @@ h2 em{font-style:italic}
 .fila .l{flex:0 1 160px;font-size:14px;color:var(--gris)}
 
 /* sobre mi */
+.sobre-izq{gap:18px}
+.sobre-foto{flex:1 1 300px;max-width:430px;align-self:center;aspect-ratio:4/5;border-radius:24px 24px 120px 24px;overflow:hidden;background:#E5D9C4}
+.sobre-foto img{width:100%;height:100%;object-fit:cover}
+.chips{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;max-width:400px}
+.chips li{padding:7px 14px;border:1px solid #CFC2AB;border-radius:999px;font-size:13px;color:var(--texto);background:transparent}
 .banda-papel{background:var(--papel);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
-.sobre{display:flex;flex-wrap:wrap;gap:48px 80px}
-.sobre .head{flex:1 1 300px}
-.sobre .bio{flex:2 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px;font-size:18px;line-height:1.7;color:#2E3836}
-.sobre .bio p{margin:0;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
-.sobre .bio .bio-tesis{text-align:left}
+.sobre{display:flex;flex-wrap:wrap;gap:48px 80px;align-items:flex-start}
+.sobre-texto{flex:2 1 520px;min-width:0;display:flex;flex-direction:column;gap:28px}
+.sobre .head{max-width:720px}
+.sobre .bio{display:flex;flex-direction:column;gap:20px;font-size:18px;line-height:1.7;color:#2E3836}
+.sobre .bio p{margin:0}
 .sobre .bio .bio-tesis{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:clamp(24px,2.4vw,30px);line-height:1.3;color:var(--petroleo)}
 
 /* contacto */
@@ -245,16 +250,19 @@ footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;ga
 
 <section id="sobre-mi" class="banda-papel">
 <div class="wrap sec sobre">
+<div class="sobre-texto">
 <div class="head">
 <p class="num">02 · Sobre mí</p>
-<h2>Gestión, desde adentro del sistema</h2>
+<h2>Más preguntas que certezas. Y <em>datos</em> para responderlas.</h2>
 </div>
 <div class="bio">
 <p class="bio-tesis">Creo que el liderazgo muchas veces es solitario, pero que las mejores decisiones se toman con todas las miradas en la mesa.</p>
-<p>Vengo de las Relaciones Internacionales, donde aprendí a mirar cómo se vinculan el Estado, la sociedad civil y el sector privado. Antes de llegar a la salud lideré equipos interdisciplinarios en una consultora de investigación de mercado industrial, y después hice un MBA. Desde 2021 dirijo Clínica Humana de Imágenes, la clínica que fundó mi abuelo Eduardo en General Roca en 1948. Después de él, soy la segunda persona de la familia al frente. En 2026 completé la Certificación en Dirección Estratégica en Salud del IAE Business School.</p>
+<p>Vengo de las Relaciones Internacionales, donde aprendí a mirar cómo se vinculan los países, el Estado, la sociedad civil y el sector privado. Antes de llegar a la salud lideré equipos interdisciplinarios en una consultora de investigación de mercado industrial, y después hice un MBA. Desde 2021 dirijo Clínica Humana de Imágenes, la clínica que fundó mi abuelo Eduardo en General Roca en 1948. Después de él, soy la segunda persona de la familia al frente. En 2026 completé la Certificación en Dirección Estratégica en Salud del IAE Business School.</p>
 <p>Gestionar en salud me mostró rápido que nadie puede sola con un sector tan complejo y cambiante. Por eso busqué a otras mujeres con las mismas preguntas, y así llegué a Women in Global Health Argentina. Hoy co-lidero la Alianza Argentina por la Salud de la Mujer, una red de más de 15 organizaciones de distintos sectores que identifica las brechas prioritarias y propone cómo rediseñar las políticas públicas de salud de las mujeres.</p>
-<p>Trabajar junto a legisladoras y equipos técnicos me devuelve a lo que me llevó a estudiar Relaciones Internacionales: transformar los sistemas para que el acceso a una salud de calidad no dependa de dónde vive cada persona.</p>
+<p>Trabajar junto a legisladoras y equipos técnicos me devuelve a lo que me llevó a estudiar Relaciones Internacionales: transformar los sistemas para que el acceso a una salud de calidad no sea una cuestión de suerte geográfica.</p>
 </div>
+</div>
+<div class="sobre-foto"><img src="foto2.jpg" alt="Elsa Labat" loading="lazy"></div>
 </div>
 </section>
 
